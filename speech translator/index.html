@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Doctor Zoom Meeting Live Translator</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f6f8;
+    }
+
+    .container {
+      display: flex;
+      height: 100vh;
+    }
+
+    .left, .right {
+      flex: 1;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .left {
+      border-right: 2px solid #ccc;
+      background: #eaf3ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .right {
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    button, select {
+      padding: 10px 15px;
+      font-size: 16px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: none;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    }
+
+    .output {
+      width: 100%;
+      max-width: 600px;
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      margin-top: 20px;
+      font-size: 18px;
+    }
+
+    .output p {
+      margin: 10px 0;
+    }
+
+    .label {
+      font-weight: bold;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Left: Zoom Join -->
+  <div class="left">
+    <h2>👨‍⚕️ Doctor Zoom Meeting</h2>
+    <button onclick="joinZoom()">🔗 Join Zoom Meeting</button>
+    <p style="color: gray;">Patient can join meeting directly in browser.<br>No app download needed.</p>
+  </div>
+
+  <!-- Right: Translator -->
+  <div class="right">
+    <h2>🌐 Live Translation</h2>
+    <label for="language">Translate to:</label>
+    <select id="language">
+      <option value="en">English</option>
+      <option value="ta">Tamil</option>
+      <option value="hi">Hindi</option>
+      <option value="fr">French</option>
+      <option value="es">Spanish</option>
+    </select>
+    <button onclick="startListening()">🎙️ Start Translating</button>
+
+    <div class="output">
+      <p><span class="label">Original Speech:</span> <span id="original">---</span></p>
+      <p><span class="label">Translated:</span> <span id="translated">---</span></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const originalText = document.getElementById('original');
+  const translatedText = document.getElementById('translated');
+
+  function startListening() {
+    const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    recognition.lang = 'en-US';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.start();
+
+    recognition.onstart = () => {
+      originalText.textContent = "Listening...";
+      translatedText.textContent = "---";
+    };
+
+    recognition.onresult = function(event) {
+      const spokenText = event.results[0][0].transcript;
+      originalText.innerText = spokenText;
+      const targetLang = document.getElementById('language').value;
+      translateText(spokenText, targetLang);
+    };
+
+    recognition.onerror = function(event) {
+      originalText.innerText = "Error: " + event.error;
+    };
+  }
+
+  async function translateText(text, targetLang) {
+    try {
+      const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`);
+      const data = await res.json();
+      translatedText.innerText = data[0][0][0];
+    } catch (error) {
+      translatedText.innerText = "Translation error.";
+    }
+  }
+
+  function joinZoom() {
+    const meetingId = prompt("Enter Zoom Meeting ID (only numbers):");
+    const passcode = prompt("Enter Zoom Passcode (if any):");
+    const userName = prompt("Enter Your Name:");
+
+    if (meetingId && userName) {
+      let zoomURL = `https://zoom.us/wc/join/${meetingId}?un=${encodeURIComponent(userName)}`;
+      if (passcode) zoomURL += `&pwd=${encodeURIComponent(passcode)}`;
+      window.open(zoomURL, "_blank");
+    } else {
+      alert("Meeting ID and Name are required.");
+    }
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeSaver - Blood Donation App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #e53935;
+            --primary-dark: #c62828;
+            --primary-light: #ff6b6b;
+            --secondary: #f8f9fa;
+            --accent: #43a047;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+            --chatbot-bg: #f0f4f8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--secondary);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 100%;
+            padding: 0 15px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-icons i {
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .nav-icons i:hover {
+            transform: scale(1.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 30px 15px;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M30,30 Q50,10 70,30 T90,50 T70,70 T50,90 T30,70 T10,50 T30,30 Z" fill="white"/></svg>');
+            background-size: 100px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius);
+            padding: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .action-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 120px;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-card i {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .action-card h3 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .action-card p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Section Styles */
+        .section {
+            margin: 30px 0;
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .see-all {
+            color: var(--primary);
+            font-size: 0.9rem;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Blood Group Selector */
+        .blood-groups {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px 0;
+            margin-bottom: 20px;
+        }
+
+        .blood-group {
+            background: var(--white);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: var(--shadow);
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .blood-group.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary-dark);
+        }
+
+        /* Cards */
+        .cards-container {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding: 10px 0;
+            margin-bottom: 10px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 18px;
+            box-shadow: var(--shadow);
+            min-width: 280px;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .distance {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .card-info {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-accent:hover {
+            background: #388e3c;
+        }
+
+        /* Map */
+        .map-container {
+            height: 200px;
+            background: #e0e0e0;
+            border-radius: var(--radius);
+            margin: 20px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #f0f0f0 25%, transparent 25%), 
+                        linear-gradient(-45deg, #f0f0f0 25%, transparent 25%), 
+                        linear-gradient(45deg, transparent 75%, #f0f0f0 75%), 
+                        linear-gradient(-45deg, transparent 75%, #f0f0f0 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            flex-direction: column;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 5px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            cursor: pointer;
+            border-radius: var(--radius);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Donation Tracker */
+        .donation-stats {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .progress-container {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 10px;
+            width: 65%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background-image: linear-gradient(
+                -45deg,
+                rgba(255, 255, 255, 0.2) 25%,
+                transparent 25%,
+                transparent 50%,
+                rgba(255, 255, 255, 0.2) 50%,
+                rgba(255, 255, 255, 0.2) 75%,
+                transparent 75%,
+                transparent
+            );
+            background-size: 20px 20px;
+            animation: move 2s linear infinite;
+        }
+
+        @keyframes move {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 20px 0;
+            }
+        }
+
+        /* Forms */
+        .form-container {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin: 20px 0;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(229, 57, 53, 0.2);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: var(--primary);
+            color: var(--white);
+            padding: 15px 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            transform: translateX(150%);
+            transition: transform 0.5s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            padding: 15px;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 25px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            transform: translateY(20px);
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--text-dark);
+        }
+
+        /* Footer Navigation */
+        .footer-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            background: rgba(229, 57, 53, 0.1);
+        }
+
+        .nav-item i {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        /* Main Content Padding */
+        .main-content {
+            padding-bottom: 80px;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-primary {
+            background: rgba(229, 57, 53, 0.1);
+            color: var(--primary);
+        }
+
+        .badge-accent {
+            background: rgba(67, 160, 71, 0.1);
+            color: var(--accent);
+        }
+
+        /* Chatbot Styles */
+        .chatbot-container {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 350px;
+            height: 450px;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            transform: translateY(100%);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-container.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 15px 20px;
+            border-radius: var(--radius) var(--radius) 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .chatbot-close {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .chatbot-close:hover, .chatbot-close:focus {
+            background: rgba(255, 255, 255, 0.2);
+            outline: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: var(--chatbot-bg);
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 12px 15px;
+            border-radius: 18px;
+            line-height: 1.4;
+            position: relative;
+        }
+
+        .user-message {
+            align-self: flex-end;
+            background: var(--primary);
+            color: var(--white);
+            border-bottom-right-radius: 5px;
+        }
+
+        .bot-message {
+            align-self: flex-start;
+            background: var(--white);
+            color: var(--text-dark);
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #eee;
+            background: var(--white);
+            border-radius: 0 0 var(--radius) var(--radius);
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .chatbot-input input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(229, 57, 53, 0.2);
+        }
+
+        .chatbot-input button {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            margin-left: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .chatbot-input button:hover, .chatbot-input button:focus {
+            background: var(--primary-dark);
+            outline: 2px solid rgba(229, 57, 53, 0.5);
+        }
+
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(229, 57, 53, 0.4);
+            cursor: pointer;
+            z-index: 999;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .chatbot-toggle:hover, .chatbot-toggle:focus {
+            transform: scale(1.05);
+            outline: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .chatbot-toggle i {
+            font-size: 1.5rem;
+        }
+
+        /* Quick Questions */
+        .quick-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .quick-question {
+            background: rgba(229, 57, 53, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(229, 57, 53, 0.3);
+            border-radius: 15px;
+            padding: 8px 12px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quick-question:hover, .quick-question:focus {
+            background: rgba(229, 57, 53, 0.2);
+            outline: none;
+        }
+
+        /* Focus styles for all interactive elements */
+        button:focus, .action-card:focus, .blood-group:focus, .tab:focus, .nav-item:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* Skip to main content link for screen readers */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: var(--primary);
+            color: white;
+            padding: 8px;
+            z-index: 10000;
+            text-decoration: none;
+            border-radius: 0 0 4px 4px;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            :root {
+                --primary: #b71c1c;
+                --primary-dark: #7f0000;
+                --primary-light: #f05545;
+                --text-dark: #000000;
+                --text-light: #333333;
+            }
+        }
+
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Responsive Adjustments */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 750px;
+            }
+            
+            .quick-actions {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (min-width: 992px) {
+            .container {
+                max-width: 970px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1170px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .chatbot-container {
+                width: calc(100vw - 40px);
+                height: 70vh;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to main content link for screen readers -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-heartbeat" aria-hidden="true"></i>
+                    <span>LifeSaver</span>
+                </div>
+                <div class="nav-icons">
+                    <i class="fas fa-bell" id="notification-icon" aria-label="Notifications"></i>
+                    <i class="fas fa-user" id="profile-icon" aria-label="User profile"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notification -->
+    <div class="notification" id="notification" role="alert" aria-live="polite">
+        <i class="fas fa-bell" aria-hidden="true"></i>
+        <span id="notification-text">New blood request nearby!</span>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="main-content">
+        <div class="container">
+            <!-- Home Section -->
+            <section class="section active" id="home-section">
+                <!-- Hero Section -->
+                <div class="hero">
+                    <div class="hero-content">
+                        <h1>Donate Blood, Save Lives</h1>
+                        <p>Join thousands of donors making a difference in your community</p>
+                        
+                        <div class="stats">
+                            <div class="stat-item">
+                                <div class="stat-value">8</div>
+                                <div class="stat-label">Donations</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">24</div>
+                                <div class="stat-label">Lives Saved</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">45d</div>
+                                <div class="stat-label">Next Donation</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <div class="action-card" data-target="camps-section" tabindex="0" role="button" aria-label="Find blood donation camps">
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                        <h3>Find Camps</h3>
+                        <p>Locate nearby donation drives</p>
+                    </div>
+                    <div class="action-card" data-target="request-section" tabindex="0" role="button" aria-label="View urgent blood needs">
+                        <i class="fas fa-tint" aria-hidden="true"></i>
+                        <h3>Urgent Needs</h3>
+                        <p>Critical blood requests</p>
+                    </div>
+                    <div class="action-card" id="become-donor-btn" tabindex="0" role="button" aria-label="Become a blood donor">
+                        <i class="fas fa-user-plus" aria-hidden="true"></i>
+                        <h3>Become Donor</h3>
+                        <p>Register as a donor</p>
+                    </div>
+                    <div class="action-card" data-target="profile-section" tabindex="0" role="button" aria-label="View your donation history">
+                        <i class="fas fa-history" aria-hidden="true"></i>
+                        <h3>My Donations</h3>
+                        <p>Track your impact</p>
+                    </div>
+                </div>
+
+                <!-- Nearby Blood Camps Section -->
+                <div class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Nearby Blood Drives</h2>
+                        <a href="#" class="see-all">See All</a>
+                    </div>
+
+                    <!-- Blood Group Selector -->
+                    <div class="blood-groups" role="group" aria-label="Filter by blood type">
+                        <div class="blood-group active" tabindex="0" role="button" aria-pressed="true">All</div>
+                        <div class="blood-group" tabindex="0" role="button" aria-pressed="false">A+</div>
+                        <div class="blood-group" tabindex="0" role="button" aria-pressed="false">B+</div>
+                        <div class="blood-group" tabindex="0" role="button" aria-pressed="false">O+</div>
+                        <div class="blood-group" tabindex="0" role="button" aria-pressed="false">AB+</div>
+                        <div class="blood-group" tabindex="0" role="button" aria-pressed="false">A-</div>
+                        <div class="blood-group" tabindex="0" role="button" aria-pressed="false">B-</div>
+                        <div class="blood-group" tabindex="0" role="button" aria-pressed="false">O-</div>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="map-container">
+                        <div class="map-placeholder">
+                            <i class="fas fa-map-marked-alt" style="font-size: 2rem; margin-bottom: 10px;" aria-hidden="true"></i>
+                            <span>Interactive Map View</span>
+                        </div>
+                    </div>
+
+                    <!-- Camp Cards -->
+                    <div class="cards-container">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Coimbatore Medical College</h3>
+                                <span class="distance"><i class="fas fa-location-arrow" aria-hidden="true"></i> 1.2 km</span>
+                            </div>
+                            <div class="card-info">
+                                <div class="info-item">
+                                    <i class="fas fa-calendar" aria-hidden="true"></i>
+                                    <span>Today, 10 AM - 4 PM</span>
+                                </div>
+                            </div>
+                            <p>Avanish Nagar, Coimbatore</p>
+                            <div class="card-footer">
+                                <button class="btn btn-outline camp-details-btn">
+                                    <i class="fas fa-info-circle" aria-hidden="true"></i> Details
+                                </button>
+                                <button class="btn btn-primary register-camp-btn">
+                                    <i class="fas fa-clipboard-check" aria-hidden="true"></i> Register
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">PSG Hospitals</h3>
+                                <span class="distance"><i class="fas fa-location-arrow" aria-hidden="true"></i> 2.5 km</span>
+                            </div>
+                            <div class="card-info">
+                                <div class="info-item">
+                                    <i class="fas fa-calendar" aria-hidden="true"></i>
+                                    <span>Tomorrow, 9 AM - 3 PM</span>
+                                </div>
+                            </div>
+                            <p>Peelamedu, Coimbatore</p>
+                            <div class="card-footer">
+                                <button class="btn btn-outline camp-details-btn">
+                                    <i class="fas fa-info-circle" aria-hidden="true"></i> Details
+                                </button>
+                                <button class="btn btn-primary register-camp-btn">
+                                    <i class="fas fa-clipboard-check" aria-hidden="true"></i> Register
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Find Blood Section -->
+                <div class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Urgent Blood Needs</h2>
+                        <a href="#" class="see-all">See All</a>
+                    </div>
+
+                    <div class="tabs" role="tablist" aria-label="Filter blood requests">
+                        <div class="tab active" role="tab" aria-selected="true" tabindex="0">All</div>
+                        <div class="tab" role="tab" aria-selected="false" tabindex="0">Nearby</div>
+                        <div class="tab" role="tab" aria-selected="false" tabindex="0">Critical</div>
+                    </div>
+
+                    <div class="cards-container">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Emergency: B+ Needed</h3>
+                                <span class="badge badge-primary">Urgent</span>
+                            </div>
+                            <div class="card-info">
+                                <div class="info-item">
+                                    <i class="fas fa-clock" aria-hidden="true"></i>
+                                    <span>Within 2 hours</span>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-location-arrow" aria-hidden="true"></i>
+                                    <span>0.8 km</span>
+                                </div>
+                            </div>
+                            <p>Kovai Medical Center, Coimbatore - Accident victim</p>
+                            <div class="card-footer">
+                                <button class="btn btn-outline request-details-btn">
+                                    <i class="fas fa-info-circle" aria-hidden="true"></i> Details
+                                </button>
+                                <button class="btn btn-accent donate-btn">
+                                    <i class="fas fa-hand-holding-heart" aria-hidden="true"></i> Help Now
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Surgery: O- Required</h3>
+                                <span class="badge badge-primary">Critical</span>
+                            </div>
+                            <div class="card-info">
+                                <div class="info-item">
+                                    <i class="fas fa-clock" aria-hidden="true"></i>
+                                    <span>Today - Before 6 PM</span>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-location-arrow" aria-hidden="true"></i>
+                                    <span>3.2 km</span>
+                                </div>
+                            </div>
+                            <p>GKNM Hospital, Coimbatore - Heart surgery</p>
+                            <div class="card-footer">
+                                <button class="btn btn-outline request-details-btn">
+                                    <i class="fas fa-info-circle" aria-hidden="true"></i> Details
+                                </button>
+                                <button class="btn btn-accent donate-btn">
+                                    <i class="fas fa-hand-holding-heart" aria-hidden="true"></i> Help Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Donation Tracker -->
+                <div class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Your Donation Impact</h2>
+                    </div>
+
+                    <div class="card">
+                        <div class="donation-stats">
+                            <div class="stat">
+                                <div class="stat-value">8</div>
+                                <div class="stat-label">Donations</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">4.0L</div>
+                                <div class="stat-label">Blood Donated</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">24</div>
+                                <div class="stat-label">Lives Saved</div>
+                            </div>
+                        </div>
+
+                        <div class="progress-container">
+                            <div class="progress-bar"></div>
+                        </div>
+
+                        <p>Next eligible donation: <strong>October 15, 2023</strong></p>
+                        <div class="card-footer">
+                            <button class="btn btn-outline" id="view-history-btn">
+                                <i class="fas fa-history" aria-hidden="true"></i> View History
+                            </button>
+                            <button class="btn btn-primary" id="schedule-next-btn">
+                                <i class="fas fa-calendar-plus" aria-hidden="true"></i> Schedule Next
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Chatbot -->
+    <button class="chatbot-toggle" id="chatbot-toggle" aria-label="Open chatbot" aria-expanded="false" aria-controls="chatbot-container">
+        <i class="fas fa-comment-medical" aria-hidden="true"></i>
+    </button>
+
+    <div class="chatbot-container" id="chatbot-container" role="dialog" aria-labelledby="chatbot-title" aria-modal="true" aria-hidden="true">
+        <div class="chatbot-header">
+            <div class="chatbot-title" id="chatbot-title">
+                <i class="fas fa-robot" aria-hidden="true"></i>
+                <span>LifeSaver Assistant</span>
+            </div>
+            <button class="chatbot-close" id="chatbot-close" aria-label="Close chatbot">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbot-messages" role="log" aria-live="polite" aria-atomic="false">
+            <div class="message bot-message">
+                Hello! I'm your LifeSaver assistant. How can I help you with blood donation today?
+                <div class="quick-questions">
+                    <button class="quick-question" data-question="Who can donate blood?" aria-label="Ask: Who can donate blood?">Who can donate blood?</button>
+                    <button class="quick-question" data-question="What is the universal donor?" aria-label="Ask: What is the universal donor?">Universal donor?</button>
+                    <button class="quick-question" data-question="How often can I donate?" aria-label="Ask: How often can I donate?">Donation frequency?</button>
+                </div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbot-input" placeholder="Type your question here..." aria-label="Type your message">
+            <button id="chatbot-send" aria-label="Send message">
+                <i class="fas fa-paper-plane" aria-hidden="true"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer Navigation -->
+    <nav class="footer-nav" aria-label="Main navigation">
+        <div class="nav-item active" data-target="home-section" role="button" tabindex="0" aria-label="Home">
+            <i class="fas fa-home" aria-hidden="true"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" data-target="camps-section" role="button" tabindex="0" aria-label="Blood donation camps">
+            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+            <span>Camps</span>
+        </div>
+        <div class="nav-item" data-target="request-section" role="button" tabindex="0" aria-label="Urgent blood needs">
+            <i class="fas fa-tint" aria-hidden="true"></i>
+            <span>Needs</span>
+        </div>
+        <div class="nav-item" data-target="profile-section" role="button" tabindex="0" aria-label="Your profile">
+            <i class="fas fa-user" aria-hidden="true"></i>
+            <span>Profile</span>
+        </div>
+    </nav>
+
+    <script>
+        // DOM Elements
+        const sections = document.querySelectorAll('.section');
+        const navItems = document.querySelectorAll('.nav-item');
+        const actionCards = document.querySelectorAll('.action-card');
+        const bloodGroups = document.querySelectorAll('.blood-group');
+        const tabs = document.querySelectorAll('.tab');
+        const modals = document.querySelectorAll('.modal');
+        const modalCloses = document.querySelectorAll('.modal-close');
+        const notification = document.getElementById('notification');
+        const searchInput = document.getElementById('search-input');
+
+        // Chatbot Elements
+        const chatbotToggle = document.getElementById('chatbot-toggle');
+        const chatbotContainer = document.getElementById('chatbot-container');
+        const chatbotClose = document.getElementById('chatbot-close');
+        const chatbotMessages = document.getElementById('chatbot-messages');
+        const chatbotInput = document.getElementById('chatbot-input');
+        const chatbotSend = document.getElementById('chatbot-send');
+        const quickQuestions = document.querySelectorAll('.quick-question');
+
+        // Chatbot Knowledge Base
+        const chatbotKnowledge = {
+            "donation": "Blood donation is a safe process where a person voluntarily has blood drawn for use in transfusions. A healthy person can donate blood every 56 days.",
+            "universal donor": "O negative blood type is considered the universal donor because it can be transfused to patients of any blood type. This makes O- especially valuable in emergency situations.",
+            "frequency": "You can donate whole blood every 56 days (approximately 8 weeks). Platelet donations can be made more frequently, up to 24 times per year.",
+            "requirements": "To donate blood, you must be at least 17 years old (16 with parental consent in some areas), weigh at least 110 pounds, and be in good general health.",
+            "benefits": "Donating blood can help save lives, reduce the risk of heart disease, burn calories, and provide a free mini-health screening.",
+            "a+": "A+ is one of the most common blood types. A+ can receive blood from A+, A-, O+ and O- donors. A+ can donate to A+ and AB+ recipients.",
+            "o+": "O+ is the most common blood type. O+ can receive blood from O+ and O- donors. O+ can donate to O+, A+, B+ and AB+ recipients.",
+            "o-": "O- is the universal donor type. O- can donate to all blood types but can only receive O- blood. Only about 7% of the population has O- blood.",
+            "b+": "B+ is a fairly common blood type. B+ can receive blood from B+, B-, O+ and O- donors. B+ can donate to B+ and AB+ recipients.",
+            "ab+": "AB+ is the universal recipient and can receive blood from all types. AB+ is the rarest blood type, found in only about 3% of the population.",
+            "process": "The blood donation process takes about 10-15 minutes. You'll complete a health history, have a mini-physical, donate blood, and then enjoy refreshments.",
+            "safety": "Blood donation is extremely safe. All equipment is sterile, used only once, and then disposed of properly. You cannot get any infection from donating blood.",
+            "who": "Most healthy adults who are at least 17 years old and weigh at least 110 pounds can donate blood. There are some medical conditions and medications that may prevent donation.",
+            "prepare": "Before donating, eat a healthy meal, drink plenty of water, and get a good night's sleep. Avoid fatty foods before donation as they can affect blood tests."
+        };
+
+        // Show Notification
+        function showNotification(message) {
+            const notificationText = document.getElementById('notification-text');
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Show Section
+        function showSection(sectionId) {
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        // Set Active Nav Item
+        function setActiveNavItem(target) {
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-target') === target) {
+                    item.classList.add('active');
+                }
+            });
+        }
+
+        // Show Modal
+        function showModal(modalId) {
+            modals.forEach(modal => {
+                modal.classList.remove('active');
+            });
+            
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        // Close Modal
+        function closeModal() {
+            modals.forEach(modal => {
+                modal.classList.remove('active');
+            });
+        }
+
+        // Chatbot Functions
+        function toggleChatbot() {
+            const isOpening = !chatbotContainer.classList.contains('active');
+            chatbotContainer.classList.toggle('active');
+            chatbotToggle.setAttribute('aria-expanded', isOpening ? 'true' : 'false');
+            chatbotContainer.setAttribute('aria-hidden', isOpening ? 'false' : 'true');
+            
+            if (isOpening) {
+                // Focus on input when opening
+                setTimeout(() => {
+                    chatbotInput.focus();
+                }, 300);
+            } else {
+                // Return focus to toggle when closing
+                chatbotToggle.focus();
+            }
+        }
+
+        function addMessage(message, isUser = false) {
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('message');
+            messageElement.classList.add(isUser ? 'user-message' : 'bot-message');
+            messageElement.setAttribute('aria-label', isUser ? `You said: ${message}` : `Assistant said: ${message}`);
+            messageElement.textContent = message;
+            
+            chatbotMessages.appendChild(messageElement);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        function processUserMessage(message) {
+            addMessage(message, true);
+            
+            // Simple keyword matching for responses
+            const lowerMessage = message.toLowerCase();
+            let response = "I'm not sure I understand. Could you rephrase your question about blood donation?";
+            
+            // Check for matches in knowledge base
+            for (const [key, value] of Object.entries(chatbotKnowledge)) {
+                if (lowerMessage.includes(key)) {
+                    response = value;
+                    break;
+                }
+            }
+            
+            // Add a slight delay to simulate thinking
+            setTimeout(() => {
+                addMessage(response);
+                
+                // Add quick questions for common follow-ups
+                if (lowerMessage.includes("universal") || lowerMessage.includes("o-")) {
+                    setTimeout(() => {
+                        const quickQuestionsDiv = document.createElement('div');
+                        quickQuestionsDiv.classList.add('quick-questions');
+                        quickQuestionsDiv.innerHTML = `
+                            <button class="quick-question" data-question="Who can receive O- blood?" aria-label="Ask: Who can receive O- blood?">Who can receive O-?</button>
+                            <button class="quick-question" data-question="How common is O- blood?" aria-label="Ask: How common is O- blood?">How common is O-?</button>
+                        `;
+                        chatbotMessages.appendChild(quickQuestionsDiv);
+                        chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+                        
+                        // Reattach event listeners to new quick questions
+                        document.querySelectorAll('.quick-question').forEach(button => {
+                            button.addEventListener('click', (e) => {
+                                const question = e.target.getAttribute('data-question');
+                                processUserMessage(question);
+                                e.target.parentElement.remove();
+                            });
+                        });
+                    }, 500);
+                }
+            }, 1000);
+        }
+
+        // Event Listeners for Navigation
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const target = item.getAttribute('data-target');
+                showSection(target);
+                setActiveNavItem(target);
+            });
+            
+            // Add keyboard support
+            item.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    const target = item.getAttribute('data-target');
+                    showSection(target);
+                    setActiveNavItem(target);
+                }
+            });
+        });
+
+        // Event Listeners for Action Cards
+        actionCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const target = card.getAttribute('data-target');
+                if (target) {
+                    showSection(target);
+                    setActiveNavItem(target);
+                }
+            });
+            
+            // Add keyboard support
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    const target = card.getAttribute('data-target');
+                    if (target) {
+                        showSection(target);
+                        setActiveNavItem(target);
+                    }
+                }
+            });
+        });
+
+        // Event Listeners for Blood Groups
+        bloodGroups.forEach(group => {
+            group.addEventListener('click', () => {
+                bloodGroups.forEach(g => {
+                    g.classList.remove('active');
+                    g.setAttribute('aria-pressed', 'false');
+                });
+                group.classList.add('active');
+                group.setAttribute('aria-pressed', 'true');
+                
+                // In a real app, this would filter the camps/requests
+                showNotification(`Filtered by ${group.textContent}`);
+            });
+            
+            // Add keyboard support
+            group.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    bloodGroups.forEach(g => {
+                        g.classList.remove('active');
+                        g.setAttribute('aria-pressed', 'false');
+                    });
+                    group.classList.add('active');
+                    group.setAttribute('aria-pressed', 'true');
+                    
+                    showNotification(`Filtered by ${group.textContent}`);
+                }
+            });
+        });
+
+        // Event Listeners for Tabs
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => {
+                    t.classList.remove('active');
+                    t.setAttribute('aria-selected', 'false');
+                });
+                tab.classList.add('active');
+                tab.setAttribute('aria-selected', 'true');
+                
+                // In a real app, this would filter the content
+                showNotification(`Showing ${tab.textContent}`);
+            });
+            
+            // Add keyboard support
+            tab.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    tabs.forEach(t => {
+                        t.classList.remove('active');
+                        t.setAttribute('aria-selected', 'false');
+                    });
+                    tab.classList.add('active');
+                    tab.setAttribute('aria-selected', 'true');
+                    
+                    showNotification(`Showing ${tab.textContent}`);
+                }
+            });
+        });
+
+        // Event Listeners for Modal Closes
+        modalCloses.forEach(close => {
+            close.addEventListener('click', closeModal);
+        });
+
+        // Close modal when clicking outside
+        modals.forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+        });
+
+        // Event Listeners for Camp Details Buttons
+        document.querySelectorAll('.camp-details-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const card = button.closest('.card');
+                const title = card.querySelector('.card-title').textContent;
+                const date = card.querySelector('.info-item span').textContent;
+                const location = card.querySelector('p').textContent;
+                const distance = card.querySelector('.distance').textContent;
+                
+                // Set modal content
+                document.getElementById('modal-camp-name').textContent = title;
+                document.getElementById('modal-camp-date').textContent = date;
+                document.getElementById('modal-camp-location').textContent = location;
+                document.getElementById('modal-camp-distance').textContent = distance;
+                
+                showModal('camp-details-modal');
+            });
+        });
+
+        // Event Listeners for Register Camp Buttons
+        document.querySelectorAll('.register-camp-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const card = button.closest('.card');
+                const title = card.querySelector('.card-title').textContent;
+                
+                showNotification(`Registered for ${title}`);
+                button.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Registered';
+                button.disabled = true;
+                button.classList.remove('btn-primary');
+                button.classList.add('btn-outline');
+            });
+        });
+
+        // Event Listeners for Request Details Buttons
+        document.querySelectorAll('.request-details-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const card = button.closest('.card');
+                const title = card.querySelector('.card-title').textContent;
+                const urgency = card.querySelector('.info-item span').textContent;
+                const location = card.querySelector('p').textContent;
+                const distance = card.querySelector('.distance').textContent;
+                
+                // Extract blood group from title
+                const bloodGroup = title.split(':')[1]?.trim() || 'Unknown';
+                
+                // Set modal content
+                document.getElementById('modal-request-title').textContent = title;
+                document.getElementById('modal-request-blood-group').textContent = bloodGroup;
+                document.getElementById('modal-request-urgency').textContent = urgency;
+                document.getElementById('modal-request-hospital').textContent = location.split(' - ')[0];
+                document.getElementById('modal-request-patient').textContent = location.split(' - ')[1] || 'Patient';
+                
+                showModal('request-details-modal');
+            });
+        });
+
+        // Event Listeners for Donate Buttons
+        document.querySelectorAll('.donate-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const card = button.closest('.card');
+                const title = card.querySelector('.card-title').textContent;
+                
+                showNotification(`Thank you! We've notified the hospital about your willingness to donate for ${title}`);
+            });
+        });
+
+        // Event Listener for Become Donor Button
+        document.getElementById('become-donor-btn').addEventListener('click', () => {
+            showModal('become-donor-modal');
+        });
+
+        // Event Listener for Donor Registration Form
+        document.getElementById('donor-registration-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const bloodGroup = document.getElementById('blood-group').value;
+            showNotification(`Thank you for registering as a ${bloodGroup} donor!`);
+            closeModal();
+        });
+
+        // Event Listener for Search Input
+        searchInput.addEventListener('input', (e) => {
+            // In a real app, this would filter the content
+            if (e.target.value.length > 2) {
+                showNotification(`Searching for "${e.target.value}"`);
+            }
+        });
+
+        // Event Listener for Notification Icon
+        document.getElementById('notification-icon').addEventListener('click', () => {
+            showNotification("You have 3 new blood requests nearby!");
+        });
+
+        // Event Listener for Profile Icon
+        document.getElementById('profile-icon').addEventListener('click', () => {
+            showSection('profile-section');
+            setActiveNavItem('profile-section');
+        });
+
+        // Event Listener for Register Modal Button
+        document.getElementById('register-modal-btn').addEventListener('click', () => {
+            const campName = document.getElementById('modal-camp-name').textContent;
+            showNotification(`Registered for ${campName}`);
+            closeModal();
+        });
+
+        // Event Listener for Donate Modal Button
+        document.getElementById('donate-modal-btn').addEventListener('click', () => {
+            const requestTitle = document.getElementById('modal-request-title').textContent;
+            showNotification(`Thank you! We've notified the hospital about your willingness to donate for ${requestTitle}`);
+            closeModal();
+        });
+
+        // Event Listener for View History Button
+        document.getElementById('view-history-btn').addEventListener('click', () => {
+            showSection('profile-section');
+            setActiveNavItem('profile-section');
+        });
+
+        // Event Listener for Schedule Next Button
+        document.getElementById('schedule-next-btn').addEventListener('click', () => {
+            showNotification('Scheduling feature coming soon!');
+        });
+
+        // Event Listener for Edit Profile Button
+        document.getElementById('edit-profile-btn').addEventListener('click', () => {
+            showNotification('Profile editing feature coming soon!');
+        });
+
+        // Event Listener for View Full History Button
+        document.getElementById('view-full-history-btn').addEventListener('click', () => {
+            showNotification('Full history feature coming soon!');
+        });
+
+        // Chatbot Event Listeners
+        chatbotToggle.addEventListener('click', toggleChatbot);
+        chatbotClose.addEventListener('click', toggleChatbot);
+
+        chatbotSend.addEventListener('click', () => {
+            const message = chatbotInput.value.trim();
+            if (message) {
+                processUserMessage(message);
+                chatbotInput.value = '';
+            }
+        });
+
+        chatbotInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const message = chatbotInput.value.trim();
+                if (message) {
+                    processUserMessage(message);
+                    chatbotInput.value = '';
+                }
+            }
+        });
+
+        quickQuestions.forEach(button => {
+            button.addEventListener('click', (e) => {
+                const question = e.target.getAttribute('data-question');
+                processUserMessage(question);
+            });
+        });
+
+        // Close chatbot when pressing Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && chatbotContainer.classList.contains('active')) {
+                toggleChatbot();
+            }
+        });
+
+        // Simulate initial notification after page load
+        setTimeout(() => {
+            showNotification("Welcome to LifeSaver! 3 urgent needs near you.");
+        }, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('includes/head') %>
+  <body>
+    <%- include('includes/header') %>
+    <main>
+      <h1>Welcome to Your dashboard</h1>
+      <article>
+        <!-- <% if (typeof posts !== "undefined" && posts.length > 0) { %> -->
+          <ul>
+  <% posts.forEach(post => { %>
+    <li>
+      <a href="/post/<%= post.id %>"><%= post.title %></a> on 
+      <%= new Date(post.createDate).getMonth() + 1 %>/<%= new Date(post.createDate).getDate() %>/<%= new Date(post.createDate).getFullYear() %>
+
+      <div><%= post.body %></div>
+
+      <% if (user && parseInt(user.id) === parseInt(post.authorid)) { %>
+  <a href="/edit-post/<%= post.id %>" class="button">Edit Post</a>
+  <form action="/delete-post/<%= post.id %>" method="POST" style="display: inline;">
+    <button>Delete Post</button>
+  </form>
+<% } %>
+
+    </li>
+  <% }); %>
+</ul>
+
+        <!-- <% } else { %>
+          <p>No posts available.</p>
+        <% } %> -->
+      </article>
+    </main>
+    <%- include('includes/footer') %>
+  </body>
+</html>

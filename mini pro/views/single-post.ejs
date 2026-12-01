@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('includes/head') %>
+  <body>
+    <%- include('includes/header') %>
+
+    <main>
+      <% if (post) { %>
+        <h1><%= post.title %></h1>
+        <article>
+          <small>Posted by <%= post.username %> on <%= new Date(post.createDate).getMonth() + 1 %>/<%= new Date(post.createDate).getDate() %>/<%= new Date(post.createDate).getFullYear() %>
+</small>
+          <div><%= post.body %></div>
+        </article>
+      <% } else { %>
+        <p>Post not found.</p>
+      <% } %>
+    </main>
+
+    <%- include('includes/footer') %>
+  </body>
+</html>
